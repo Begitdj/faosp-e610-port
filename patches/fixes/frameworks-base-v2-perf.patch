@@ -1,0 +1,103 @@
+diff --git a/core/java/android/bluetooth/BluetoothSocket.java b/core/java/android/bluetooth/BluetoothSocket.java
+index 9cefaee2..b516d029 100644
+--- a/core/java/android/bluetooth/BluetoothSocket.java
++++ b/core/java/android/bluetooth/BluetoothSocket.java
+@@ -191,6 +191,7 @@ public final class BluetoothSocket implements Closeable {
+             as.close();
+             throw new IOException("bt socket acept failed");
+         }
++        as.mPfd = new ParcelFileDescriptor(fds[0]);
+         as.mSocket = new LocalSocket(fds[0]);
+         try {
+             as.mSocket.closeExternalFd();
+diff --git a/core/java/android/view/ViewConfiguration.java b/core/java/android/view/ViewConfiguration.java
+index 4e91ad4d..d8df5629 100644
+--- a/core/java/android/view/ViewConfiguration.java
++++ b/core/java/android/view/ViewConfiguration.java
+@@ -80,7 +80,7 @@ public class ViewConfiguration {
+      * is a tap or a scroll. If the user does not move within this interval, it is
+      * considered to be a tap.
+      */
+-    private static final int TAP_TIMEOUT = 100;
++    private static final int TAP_TIMEOUT = 70;
+ 
+     /**
+      * Defines the duration in milliseconds we will wait to see if a touch event
+@@ -200,7 +200,7 @@ public class ViewConfiguration {
+     /**
+      * The coefficient of friction applied to flings/scrolls.
+      */
+-    private static final float SCROLL_FRICTION = 0.015f;
++    private static final float SCROLL_FRICTION = 0.012f;
+ 
+     /**
+      * Max distance in dips to overscroll for edge effects
+diff --git a/core/java/android/widget/OverScroller.java b/core/java/android/widget/OverScroller.java
+index da7d7ff2..6b385407 100644
+--- a/core/java/android/widget/OverScroller.java
++++ b/core/java/android/widget/OverScroller.java
+@@ -738,7 +738,7 @@ public class OverScroller {
+             // mStartTime has been set
+             mFinished = false;
+             mState = CUBIC;
+-            mStart = start;
++            mCurrentPosition = mStart = start;
+             mFinal = end;
+             final int delta = start - end;
+             mDeceleration = getDeceleration(delta);
+@@ -805,7 +805,9 @@ public class OverScroller {
+         private void fitOnBounceCurve(int start, int end, int velocity) {
+             // Simulate a bounce that started from edge
+             final float durationToApex = - velocity / mDeceleration;
+-            final float distanceToApex = velocity * velocity / 2.0f / Math.abs(mDeceleration);
++            // The float cast below is necessary to avoid integer overflow.
++            final float velocitySquared = (float) velocity * velocity;
++            final float distanceToApex = velocitySquared / 2.0f / Math.abs(mDeceleration);
+             final float distanceToEdge = Math.abs(end - start);
+             final float totalDuration = (float) Math.sqrt(
+                     2.0 * (distanceToApex + distanceToEdge) / Math.abs(mDeceleration));
+@@ -856,12 +858,14 @@ public class OverScroller {
+ 
+         private void onEdgeReached() {
+             // mStart, mVelocity and mStartTime were adjusted to their values when edge was reached.
+-            float distance = mVelocity * mVelocity / (2.0f * Math.abs(mDeceleration));
++            // The float cast below is necessary to avoid integer overflow.
++            final float velocitySquared = (float) mVelocity * mVelocity;
++            float distance = velocitySquared / (2.0f * Math.abs(mDeceleration));
+             final float sign = Math.signum(mVelocity);
+ 
+             if (distance > mOver) {
+                 // Default deceleration is not sufficient to slow us down before boundary
+-                 mDeceleration = - sign * mVelocity * mVelocity / (2.0f * mOver);
++                 mDeceleration = - sign * velocitySquared / (2.0f * mOver);
+                  distance = mOver;
+             }
+ 
+diff --git a/core/res/res/values/config.xml b/core/res/res/values/config.xml
+index 8df6a57e..a63bbeef 100755
+--- a/core/res/res/values/config.xml
++++ b/core/res/res/values/config.xml
+@@ -1238,7 +1238,7 @@
+          NORMAL also preserves durability in non-WAL modes and uses checksums to ensure
+          integrity although there is a small chance that an error might go unnoticed.
+          Choices are: FULL, NORMAL, OFF. -->
+-    <string name="db_default_sync_mode">FULL</string>
++    <string name="db_default_sync_mode">NORMAL</string>
+ 
+     <!-- The database synchronization mode when using Write-Ahead Logging.
+          FULL is safest and preserves durability at the cost of extra fsyncs.
+diff --git a/services/core/java/com/android/server/am/ProcessList.java b/services/core/java/com/android/server/am/ProcessList.java
+index 2bf7bb2f..2e1c2377 100755
+--- a/services/core/java/com/android/server/am/ProcessList.java
++++ b/services/core/java/com/android/server/am/ProcessList.java
+@@ -226,8 +226,8 @@ final class ProcessList {
+     private final int[] mOomMinFree = new int[mOomAdj.length];
+     // Optimal OOM killer memory levels for Low-Tier devices.
+     private final int[] mOomMinFreeLowRam = new int[] {
+-            12288, 20478, 32766,
+-            40962, 49152, 57342
++            12288, 18432, 24576,
++            36864, 43008, 49152
+     };
+ 
+     private final long mTotalMemMb;

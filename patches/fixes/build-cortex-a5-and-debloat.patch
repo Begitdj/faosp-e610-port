@@ -76,3 +76,22 @@ index 11eead4..61ee70c 100644
  
  # Additional settings used in all AOSP builds
  PRODUCT_PROPERTY_OVERRIDES := \
+diff --git a/target/product/runtime_libart.mk b/target/product/runtime_libart.mk
+index e4200b3..db443f4 100644
+--- a/target/product/runtime_libart.mk
++++ b/target/product/runtime_libart.mk
+@@ -24,10 +24,10 @@ PRODUCT_PACKAGES += \
+         patchoat
+ 
+ PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+-    dalvik.vm.image-dex2oat-Xms=64m \
+-    dalvik.vm.image-dex2oat-Xmx=64m \
+-    dalvik.vm.dex2oat-Xms=64m \
+-    dalvik.vm.dex2oat-Xmx=512m \
++    dalvik.vm.image-dex2oat-Xms=48m \
++    dalvik.vm.image-dex2oat-Xmx=48m \
++    dalvik.vm.dex2oat-Xms=8m \
++    dalvik.vm.dex2oat-Xmx=96m \
+     ro.dalvik.vm.native.bridge=0 \
+ 
+ include $(SRC_TARGET_DIR)/product/runtime_common.mk

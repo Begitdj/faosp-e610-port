@@ -6,7 +6,7 @@ LGE_PROJECT := l
 -include vendor/lge/e610/BoardConfigVendor.mk
 TARGET_BOOTLOADER_BOARD_NAME := e610
 
-BOARD_KERNEL_CMDLINE := androidboot.hardware=m4 androidboot.selinux=permissive androidboot.emmc=true
+BOARD_KERNEL_CMDLINE := androidboot.hardware=m4 androidboot.selinux=permissive androidboot.emmc=true audit=0
 
 # NFC is not wired up in this port; use the non-NFC defconfig for all
 # unified m4 variants (E610/E612/E617).

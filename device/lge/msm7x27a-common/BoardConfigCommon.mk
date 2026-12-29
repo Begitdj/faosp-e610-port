@@ -29,9 +29,9 @@ ARCH_ARM_HAVE_32_BYTE_CACHE_LINES := true
 
 TARGET_KERNEL_SOURCE := kernel/lge/msm7x27a-common
 ifeq ($(HOST_OS),linux)
-  KERNEL_TOOLCHAIN := $(ANDROID_BUILD_TOP)/prebuilts/gcc/linux-x86/arm/arm-eabi-4.7/bin
+  KERNEL_TOOLCHAIN := $(ANDROID_BUILD_TOP)/prebuilts/gcc/linux-x86/arm/linaro-4.9/bin
 else
-  KERNEL_TOOLCHAIN := $(ANDROID_BUILD_TOP)/prebuilts/gcc/darwin-x86/arm/arm-eabi-4.7/bin
+  KERNEL_TOOLCHAIN := $(ANDROID_BUILD_TOP)/prebuilts/gcc/darwin-x86/arm/linaro-4.9/bin
 endif
 BOARD_KERNEL_BASE := 0x00200000
 BOARD_MKBOOTIMG_ARGS := --ramdisk_offset 0x1200000
@@ -151,3 +151,5 @@ WIFI_DRIVER_FW_PATH_AP           := "ap"
 WIFI_DRIVER_FW_PATH_P2P          := "p2p"
 WIFI_DRIVER_FW_PATH_PARAM        := "/data/misc/wifi/fwpath"
 WITH_DEXPREOPT_COMP := false
+
+WITH_DEXPREOPT_PIC := true

@@ -1,0 +1,106 @@
+diff --git a/arch/arm/configs/cyanogenmod_m4_nonfc_defconfig b/arch/arm/configs/cyanogenmod_m4_nonfc_defconfig
+index 6a892087..a9af18e1 100644
+--- a/arch/arm/configs/cyanogenmod_m4_nonfc_defconfig
++++ b/arch/arm/configs/cyanogenmod_m4_nonfc_defconfig
+@@ -462,7 +462,7 @@ CONFIG_MSM_DALRPC=y
+ CONFIG_MSM_CPU_FREQ_SET_MIN_MAX=y
+ CONFIG_MSM_CPU_FREQ_MAX=800000
+ CONFIG_MSM_CPU_FREQ_MIN=61440
+-# CONFIG_MSM7X27A_OVERCLOCK is not set
++CONFIG_MSM7X27A_OVERCLOCK=y
+ # CONFIG_MSM_AVS_HW is not set
+ # CONFIG_MSM_HW3D is not set
+ CONFIG_MSM_ADSP=y
+@@ -629,7 +629,7 @@ CONFIG_MIGRATION=y
+ # CONFIG_PHYS_ADDR_T_64BIT is not set
+ CONFIG_ZONE_DMA_FLAG=0
+ CONFIG_VIRT_TO_BUS=y
+-CONFIG_KSM=y
++# CONFIG_KSM is not set
+ CONFIG_DEFAULT_MMAP_MIN_ADDR=4096
+ CONFIG_NEED_PER_CPU_KM=y
+ CONFIG_CLEANCACHE=y
+@@ -3142,7 +3142,7 @@ CONFIG_DEBUG_KERNEL=y
+ CONFIG_DEBUG_SHIRQ=y
+ # CONFIG_LOCKUP_DETECTOR is not set
+ # CONFIG_HARDLOCKUP_DETECTOR is not set
+-CONFIG_DETECT_HUNG_TASK=y
++# CONFIG_DETECT_HUNG_TASK is not set
+ CONFIG_DEFAULT_HUNG_TASK_TIMEOUT=120
+ # CONFIG_BOOTPARAM_HUNG_TASK_PANIC is not set
+ CONFIG_BOOTPARAM_HUNG_TASK_PANIC_VALUE=0
+@@ -3193,7 +3193,7 @@ CONFIG_HAVE_DYNAMIC_FTRACE=y
+ CONFIG_HAVE_FTRACE_MCOUNT_RECORD=y
+ CONFIG_HAVE_C_RECORDMCOUNT=y
+ CONFIG_TRACING_SUPPORT=y
+-CONFIG_FTRACE=y
++# CONFIG_FTRACE is not set
+ # CONFIG_FUNCTION_TRACER is not set
+ # CONFIG_IRQSOFF_TRACER is not set
+ # CONFIG_PREEMPT_TRACER is not set
+@@ -3205,7 +3205,7 @@ CONFIG_BRANCH_PROFILE_NONE=y
+ # CONFIG_STACK_TRACER is not set
+ # CONFIG_BLK_DEV_IO_TRACE is not set
+ CONFIG_KPROBE_EVENT=y
+-CONFIG_DYNAMIC_DEBUG=y
++# CONFIG_DYNAMIC_DEBUG is not set
+ # CONFIG_DMA_API_DEBUG is not set
+ # CONFIG_ATOMIC64_SELFTEST is not set
+ # CONFIG_SAMPLES is not set
+@@ -3235,7 +3235,7 @@ CONFIG_SECURITY_SELINUX=y
+ # CONFIG_SECURITY_SELINUX_BOOTPARAM is not set
+ # CONFIG_SECURITY_SELINUX_DISABLE is not set
+ CONFIG_SECURITY_SELINUX_DEVELOP=y
+-CONFIG_SECURITY_SELINUX_AVC_STATS=y
++# CONFIG_SECURITY_SELINUX_AVC_STATS is not set
+ CONFIG_SECURITY_SELINUX_CHECKREQPROT_VALUE=1
+ # CONFIG_SECURITY_SELINUX_POLICYDB_VERSION_MAX is not set
+ # CONFIG_SECURITY_TOMOYO is not set
+diff --git a/arch/arm/crypto/Makefile b/arch/arm/crypto/Makefile
+index 2cee53b2..45a822e2 100644
+--- a/arch/arm/crypto/Makefile
++++ b/arch/arm/crypto/Makefile
+@@ -27,3 +27,7 @@ $(src)/sha256-core.S_shipped: $(src)/sha256-armv4.pl
+ 	$(call cmd,perl)
+ 
+ .PRECIOUS: $(obj)/aesbs-core.S $(obj)/sha256-core.S
++
++AFLAGS_aesbs-core.o += -Wa,-mimplicit-it=thumb
++
++asflags-y += -Wa,-mimplicit-it=thumb
+diff --git a/arch/arm/mach-msm/acpuclock-7627.c b/arch/arm/mach-msm/acpuclock-7627.c
+index 4b70cbf3..7399f018 100644
+--- a/arch/arm/mach-msm/acpuclock-7627.c
++++ b/arch/arm/mach-msm/acpuclock-7627.c
+@@ -203,7 +203,7 @@ static struct clkctl_acpu_speed pll0_960_pll1_245_pll2_1200_pll4_800[] = {
+ #ifdef CONFIG_MSM7X27A_OVERCLOCK
+ 	{ 1, 900000, ACPU_PLL_2, 2, 0, 112500, 3, 7, 200000 },
+ 	{ 1, 1000000, ACPU_PLL_2, 2, 0, 125000, 3, 7, 200000 },
+-	{ 1, 1100000, ACPU_PLL_2, 2, 0, 137500, 3, 7, 200000 },
++	{ 0, 1100000, ACPU_PLL_2, 2, 0, 137500, 3, 7, 200000 },
+ #endif
+ 	{ 0 }
+ };
+@@ -239,7 +239,7 @@ static struct clkctl_acpu_speed pll0_960_pll1_245_pll2_1200_pll4_1008[] = {
+ 	{ 1, 900000, ACPU_PLL_4, 6, 0, 112500, 3, 6, 200000 },
+ 	{ 1, 1000000, ACPU_PLL_4, 6, 0, 125000, 3, 7, 200000 },
+ #ifdef CONFIG_MSM7X27A_OVERCLOCK
+-	{ 1, 1100000, ACPU_PLL_4, 6, 0, 137500, 3, 7, 200000 },
++	{ 0, 1100000, ACPU_PLL_4, 6, 0, 137500, 3, 7, 200000 },
+ 	{ 1, 1200000, ACPU_PLL_4, 6, 0, 150000, 3, 7, 200000 },
+ 	{ 1, 1300000, ACPU_PLL_4, 6, 0, 162500, 3, 7, 200000 },
+ #if defined(CONFIG_MACH_MSM7X25A_V3) || defined(CONFIG_MACH_MSM7X25A_V1)
+diff --git a/arch/arm/mach-msm/qdsp5/audio_mvs.c b/arch/arm/mach-msm/qdsp5/audio_mvs.c
+index 60a737df..3a20ac04 100644
+--- a/arch/arm/mach-msm/qdsp5/audio_mvs.c
++++ b/arch/arm/mach-msm/qdsp5/audio_mvs.c
+@@ -1642,6 +1642,9 @@ static int audio_mvs_open(struct inode *inode, struct file *file)
+ 		if (IS_ERR(audio_mvs_info.rpc_endpt)) {
+ 			MM_ERR("MVS RPC connect failed ver 0x%x\n",
+ 				MVS_VERS_COMP_VER3);
++			rc = PTR_ERR(audio_mvs_info.rpc_endpt);
++			audio_mvs_info.rpc_endpt = NULL;
++			goto done;
+ 		} else {
+ 			MM_DBG("MVS RPC connect succeeded ver 0x%x\n",
+ 				MVS_VERS_COMP_VER3);

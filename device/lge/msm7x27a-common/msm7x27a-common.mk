@@ -211,3 +211,5 @@ PRODUCT_PACKAGES += \
     dhcpcd.conf \
     wpa_supplicant \
     wpa_supplicant.conf
+
+PRODUCT_PROPERTY_OVERRIDES += \n    persist.sys.strictmode.disable=1 \n    persist.sys.strictmode.visual=0 \n    debug.mdpcomp.logs=0 \n    ro.logd.size=64K \n    fw.max_users=1 \n    fw.show_multiuserui=0 \n    ro.sys.fw.bg_apps_limit=3 \n    ro.hwui.texture_cache_size=24 \n    ro.hwui.layer_cache_size=16 \n    ro.hwui.r_buffer_cache_size=4 \n    ro.hwui.path_cache_size=4 \n    ro.hwui.gradient_cache_size=0.5 \n    ro.hwui.drop_shadow_cache_size=2
