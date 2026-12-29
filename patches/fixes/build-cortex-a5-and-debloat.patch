@@ -1,0 +1,78 @@
+diff --git a/core/combo/arch/arm/armv7-a-neon.mk b/core/combo/arch/arm/armv7-a-neon.mk
+index c6c38e2..1b8b8be 100644
+--- a/core/combo/arch/arm/armv7-a-neon.mk
++++ b/core/combo/arch/arm/armv7-a-neon.mk
+@@ -31,7 +31,7 @@ ifeq ($(strip $(TARGET_$(combo_2nd_arch_prefix)CPU_VARIANT)),cortex-a7)
+ 		-Wl,--no-fix-cortex-a8
+ else
+ ifeq ($(strip $(TARGET_$(combo_2nd_arch_prefix)CPU_VARIANT)),cortex-a5)
+-	arch_variant_cflags := -mcpu=cortex-a7 -mfpu=neon-vfpv4
++	arch_variant_cflags := -mcpu=cortex-a5 -mfpu=neon-vfpv4
+ 	arch_variant_ldflags := \
+ 		-Wl,--no-fix-cortex-a8
+ else
+diff --git a/target/product/core.mk b/target/product/core.mk
+index d27fb8e..c2dbcf2 100644
+--- a/target/product/core.mk
++++ b/target/product/core.mk
+@@ -21,7 +21,7 @@
+ # core_tiny.mk in addition to core_minimal.mk.
+ 
+ PRODUCT_PACKAGES += \
+-    BasicDreams \
++     \
+     Browser \
+     Calculator \
+     Calendar \
+@@ -32,8 +32,8 @@ PRODUCT_PACKAGES += \
+     DeskClock \
+     DocumentsUI \
+     DownloadProviderUi \
+-    Email \
+-    Exchange2 \
++     \
++     \
+     ExternalStorageProvider \
+     FusedLocation \
+     InputDevices \
+@@ -42,10 +42,10 @@ PRODUCT_PACKAGES += \
+     LatinIME \
+     Launcher3 \
+     ManagedProvisioning \
+-    PicoTts \
++     \
+     PacProcessor \
+     libpac \
+-    PrintSpooler \
++     \
+     ProxyHandler \
+     QuickSearchBox \
+     Settings \
+diff --git a/target/product/full_base.mk b/target/product/full_base.mk
+index 11eead4..61ee70c 100644
+--- a/target/product/full_base.mk
++++ b/target/product/full_base.mk
+@@ -24,15 +24,15 @@ PRODUCT_PACKAGES := \
+     WAPPushManager
+ 
+ PRODUCT_PACKAGES += \
+-    Galaxy4 \
+-    HoloSpiralWallpaper \
+-    LiveWallpapers \
+-    LiveWallpapersPicker \
++     \
++     \
++     \
++     \
+     MagicSmokeWallpapers \
+-    NoiseField \
+-    PhaseBeam \
+-    VisualizationWallpapers \
+-    PhotoTable
++     \
++     \
++     \
++    
+ 
+ # Additional settings used in all AOSP builds
+ PRODUCT_PROPERTY_OVERRIDES := \

@@ -1,0 +1,17 @@
+diff --git a/Android.mk b/Android.mk
+index 7174d20..ad9f10a 100644
+--- a/Android.mk
++++ b/Android.mk
+@@ -1,9 +1,9 @@
+ ifeq ($(call my-dir),$(call project-path-for,qcom-media))
+ 
+ ifneq ($(filter msm7x27a,$(TARGET_BOARD_PLATFORM)),)
+-
+-include $(call all-subdir-makefiles)
+-
++QCOM_MEDIA_ROOT := $(call my-dir)
++include $(QCOM_MEDIA_ROOT)/mm-core/Android.mk
++include $(QCOM_MEDIA_ROOT)/libstagefrighthw/Android.mk
+ endif
+ 
+ endif

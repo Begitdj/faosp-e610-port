@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="tv"   fetch="https://github.com/TeamVee/" />
+  <remote name="thlg" fetch="https://github.com/TeamHackLG/" />
+  <remote name="goog" fetch="https://android.googlesource.com/" />
+
+  <!-- Kernel for LG Optimus L5 (m4) -->
+  <project path="kernel/lge/msm7x27a-common"
+           name="lge-kernel-lproj"
+           revision="android-msm-3.4-kk"
+           remote="thlg" />
+
+  <!-- QCOM HALs for msm7x27a -->
+  <project path="hardware/qcom/display-caf/msm7x27a"
+           name="android_hardware_qcom_display-caf_msm7x27a"
+           revision="cm-12.1"
+           remote="tv" />
+  <project path="hardware/qcom/media-caf/msm7x27a"
+           name="android_hardware_qcom_media-caf_msm7x27a"
+           revision="cm-12.1"
+           remote="tv" />
+  <project path="hardware/qcom/gps"
+           name="android_hardware_qcom_gps"
+           revision="cm-13.0"
+           remote="tv" />
+
+  <!-- Kernel toolchain (Google arm-eabi-4.7, same as TeamHackLG/legacylge) -->
+  <project path="prebuilts/gcc/linux-x86/arm/arm-eabi-4.7"
+           name="platform/prebuilts/gcc/linux-x86/arm/arm-eabi-4.7"
+           revision="refs/tags/android-4.4.4_r2"
+           remote="goog" />
+</manifest>

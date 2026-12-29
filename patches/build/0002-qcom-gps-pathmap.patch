@@ -1,0 +1,20 @@
+diff --git a/core/qcom_target.mk b/core/qcom_target.mk
+index a6d3965..2e5e7b4 100644
+--- a/core/qcom_target.mk
++++ b/core/qcom_target.mk
+@@ -72,6 +72,7 @@ endif
+ $(call project-set-path,qcom-display,hardware/qcom/display-caf/$(QCOM_HARDWARE_VARIANT))
+ $(call qcom-set-path-variant,GPS,gps)
+ $(call project-set-path,qcom-media,hardware/qcom/media-caf/$(QCOM_HARDWARE_VARIANT))
++$(call project-set-path,qcom-gps,hardware/qcom/gps)
+ $(call qcom-set-path-variant,SENSORS,sensors)
+ $(call ril-set-path-variant,ril)
+ $(call loc-api-set-path-variant,vendor/qcom/opensource/location)
+@@ -80,6 +81,7 @@ else
+ $(call project-set-path,qcom-audio,hardware/qcom/audio/default)
+ $(call qcom-set-path-variant,CAMERA,camera)
+ $(call project-set-path,qcom-display,hardware/qcom/display/$(TARGET_BOARD_PLATFORM))
++$(call project-set-path,qcom-gps,hardware/qcom/gps)
+ $(call qcom-set-path-variant,GPS,gps)
+ $(call project-set-path,qcom-media,hardware/qcom/media/default)
+ $(call qcom-set-path-variant,SENSORS,sensors)

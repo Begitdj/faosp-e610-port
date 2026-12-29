@@ -1,0 +1,49 @@
+diff --git a/arch/arm/configs/cyanogenmod_m4_nonfc_defconfig b/arch/arm/configs/cyanogenmod_m4_nonfc_defconfig
+index 6a892087..86a88f07 100644
+--- a/arch/arm/configs/cyanogenmod_m4_nonfc_defconfig
++++ b/arch/arm/configs/cyanogenmod_m4_nonfc_defconfig
+@@ -462,7 +462,7 @@ CONFIG_MSM_DALRPC=y
+ CONFIG_MSM_CPU_FREQ_SET_MIN_MAX=y
+ CONFIG_MSM_CPU_FREQ_MAX=800000
+ CONFIG_MSM_CPU_FREQ_MIN=61440
+-# CONFIG_MSM7X27A_OVERCLOCK is not set
++CONFIG_MSM7X27A_OVERCLOCK=y
+ # CONFIG_MSM_AVS_HW is not set
+ # CONFIG_MSM_HW3D is not set
+ CONFIG_MSM_ADSP=y
+diff --git a/arch/arm/mach-msm/acpuclock-7627.c b/arch/arm/mach-msm/acpuclock-7627.c
+index 4b70cbf3..7399f018 100644
+--- a/arch/arm/mach-msm/acpuclock-7627.c
++++ b/arch/arm/mach-msm/acpuclock-7627.c
+@@ -203,7 +203,7 @@ static struct clkctl_acpu_speed pll0_960_pll1_245_pll2_1200_pll4_800[] = {
+ #ifdef CONFIG_MSM7X27A_OVERCLOCK
+ 	{ 1, 900000, ACPU_PLL_2, 2, 0, 112500, 3, 7, 200000 },
+ 	{ 1, 1000000, ACPU_PLL_2, 2, 0, 125000, 3, 7, 200000 },
+-	{ 1, 1100000, ACPU_PLL_2, 2, 0, 137500, 3, 7, 200000 },
++	{ 0, 1100000, ACPU_PLL_2, 2, 0, 137500, 3, 7, 200000 },
+ #endif
+ 	{ 0 }
+ };
+@@ -239,7 +239,7 @@ static struct clkctl_acpu_speed pll0_960_pll1_245_pll2_1200_pll4_1008[] = {
+ 	{ 1, 900000, ACPU_PLL_4, 6, 0, 112500, 3, 6, 200000 },
+ 	{ 1, 1000000, ACPU_PLL_4, 6, 0, 125000, 3, 7, 200000 },
+ #ifdef CONFIG_MSM7X27A_OVERCLOCK
+-	{ 1, 1100000, ACPU_PLL_4, 6, 0, 137500, 3, 7, 200000 },
++	{ 0, 1100000, ACPU_PLL_4, 6, 0, 137500, 3, 7, 200000 },
+ 	{ 1, 1200000, ACPU_PLL_4, 6, 0, 150000, 3, 7, 200000 },
+ 	{ 1, 1300000, ACPU_PLL_4, 6, 0, 162500, 3, 7, 200000 },
+ #if defined(CONFIG_MACH_MSM7X25A_V3) || defined(CONFIG_MACH_MSM7X25A_V1)
+diff --git a/arch/arm/mach-msm/qdsp5/audio_mvs.c b/arch/arm/mach-msm/qdsp5/audio_mvs.c
+index 60a737df..3a20ac04 100644
+--- a/arch/arm/mach-msm/qdsp5/audio_mvs.c
++++ b/arch/arm/mach-msm/qdsp5/audio_mvs.c
+@@ -1642,6 +1642,9 @@ static int audio_mvs_open(struct inode *inode, struct file *file)
+ 		if (IS_ERR(audio_mvs_info.rpc_endpt)) {
+ 			MM_ERR("MVS RPC connect failed ver 0x%x\n",
+ 				MVS_VERS_COMP_VER3);
++			rc = PTR_ERR(audio_mvs_info.rpc_endpt);
++			audio_mvs_info.rpc_endpt = NULL;
++			goto done;
+ 		} else {
+ 			MM_DBG("MVS RPC connect succeeded ver 0x%x\n",
+ 				MVS_VERS_COMP_VER3);

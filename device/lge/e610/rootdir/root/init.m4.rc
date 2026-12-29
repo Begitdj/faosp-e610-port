@@ -1,0 +1,43 @@
+import /init.lge-shared.rc
+
+on fs
+    mount_all /fstab.m4
+    write /sys/block/zram0/comp_algorithm lz4
+    write /proc/sys/vm/page-cluster 0
+    swapon_all /fstab.m4
+
+on early-boot
+    chmod 0777 /dev/input/event0
+    chmod 0777 /dev/input/event5
+    chmod 0777 /dev/input/event3
+
+on post-fs-data
+    chown system system /sys/module/lge_emmc_direct_access/parameters/lcd_k_cal
+    chown system system /sys/devices/platform/msm_fb.590593/mdp_kcal
+    chmod 0755 /sys/devices/platform/msm_fb.590593/mdp_kcal
+
+    chown system system /sys/class/input/input3/range
+    chown system system /sys/class/input/input3/bandwidth
+    chown system system /sys/class/input/input3/mode
+    chown system system /sys/class/input/input3/value
+    chown system system /sys/class/input/input3/delay
+    chown system system /sys/class/input/input3/update
+    chown system system /sys/class/input/input3/selftest
+    chown system system /sys/class/input/input3/offset_filt_x
+    chown system system /sys/class/input/input3/offset_filt_y
+    chown system system /sys/class/input/input3/offset_filt_z
+    chown system system /sys/class/input/input3/fast_calibration_x
+    chown system system /sys/class/input/input3/fast_calibration_y
+    chown system system /sys/class/input/input3/fast_calibration_z
+    chown system system /sys/class/input/input3/eeprom_writing
+    chown system system /sys/class/input/input3/softreset
+    chown system system /sys/devices/platform/i2c-gpio.6/i2c-6/6-0044/enable
+
+on property:sys.boot_completed=1
+    write /proc/sys/vm/page-cluster 0
+    write /proc/sys/vm/swappiness 80
+    write /sys/kernel/mm/ksm/run 0
+    write /sys/block/mmcblk0/queue/scheduler sio
+    write /sys/block/mmcblk0/queue/read_ahead_kb 128
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor smartassV2
+    write /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq 800000
